@@ -1,617 +1,532 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>TechProduct - Boost Your Productivity</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <style>
-    /* Smooth transitions when toggling theme */
-    body, .card, .navbar, footer, section, .btn, .accordion-button { 
-      transition: background-color .25s, color .25s, border-color .25s; 
-    }
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TechProduct - Boost Your Productivity</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
 
-    /* Modern hero with theme-aware colors */
-    .hero {
-      background: linear-gradient(135deg, var(--bs-primary), #6610f2);
-      color: #fff;
-    }
-
-    /* Card hover */
-    .card { transition: transform .25s, box-shadow .25s; }
-    .card:hover { transform: translateY(-6px); box-shadow: 0 10px 24px rgba(0,0,0,.15); }
-
-    /* Rounded, animated theme button */
-    #themeToggle {
-      width: 42px; height: 42px; border-radius: 50%;
-      display: inline-flex; align-items: center; justify-content: center; font-size: 18px;
-    }
-
-    html { scroll-behavior: smooth; }
-    
-    /* Custom enhancements */
-    .feature-icon {
-      font-size: 2.5rem;
-      margin-bottom: 1rem;
-      color: var(--bs-primary);
-    }
-    
-    .testimonial-avatar {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin-right: 15px;
-    }
-    
-    .pricing-card {
-      transition: all 0.3s ease;
-    }
-    
-    .pricing-card.popular {
-      transform: scale(1.05);
-      z-index: 1;
-    }
-    
-    .accordion-button:not(.collapsed) {
-      background-color: rgba(var(--bs-primary-rgb), 0.1);
-      color: var(--bs-primary);
-    }
-    
-    .navbar-brand {
-      display: flex;
-      align-items: center;
-    }
-    
-    .brand-icon {
-      margin-right: 10px;
-      font-size: 1.5rem;
-    }
-    
-    /* Company logos */
-    .company-logo {
-      max-height: 40px;
-      width: auto;
-      filter: grayscale(100%) opacity(70%);
-      transition: filter 0.3s ease;
-    }
-    
-    .company-logo:hover {
-      filter: grayscale(0%) opacity(100%);
-    }
-    
-    .logo-container {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 80px;
-      padding: 15px;
-    }
-    
-    /* Dark mode adjustments */
-    [data-bs-theme="dark"] .hero {
-      background: linear-gradient(135deg, #2c3e50, #1a1a2e);
-    }
-    
-    [data-bs-theme="dark"] .card {
-      background-color: #2a3042;
-    }
-    
-    /* Animation for CTA */
-    @keyframes pulse {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-      100% { transform: scale(1); }
-    }
-    
-    .cta-pulse {
-      animation: pulse 2s infinite;
-    }
-    
-    /* Back to top button */
-    .back-to-top {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 1000;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.3s ease;
-    }
-    
-    .back-to-top.show {
-      opacity: 1;
-      visibility: visible;
-    }
-    
-    /* Enhanced features section */
-    .feature-card {
-      border: none;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-  </style>
 </head>
+
 <body>
-  <!-- Navbar: bg adapts automatically with bg-body-tertiary -->
-  <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top shadow-sm">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="#">
-        <i class="bi bi-lightning-charge-fill brand-icon text-primary"></i>TechProduct
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navMenu">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
-          <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
-          <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
-          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
-          <li class="nav-item"><a class="nav-link" href="#cta">Get Started</a></li>
-        </ul>
-        <div class="d-flex align-items-center ms-lg-3 mt-2 mt-lg-0">
-          <a href="#login" class="btn btn-outline-secondary me-2">Log In</a>
-          <button id="themeToggle" class="btn btn-outline-secondary" type="button" aria-label="Toggle theme" aria-pressed="false">🌙</button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Hero -->
-  <section class="hero text-center text-lg-start py-5">
-    <div class="container d-flex flex-column flex-lg-row align-items-center justify-content-between">
-      <div class="col-lg-6 mb-4 mb-lg-0">
-        <h1 class="display-5 fw-bold">Supercharge Your Productivity <i class="bi bi-lightning-charge"></i></h1>
-        <p class="lead">Manage tasks effortlessly across all your devices with our powerful SaaS solution. Join thousands of professionals who have optimized their workflow.</p>
-        <div class="d-flex flex-wrap gap-2">
-          <a href="#pricing" class="btn btn-light btn-lg shadow me-2">Get Started</a>
-          <a href="#demo" class="btn btn-outline-light btn-lg">Watch Demo</a>
-        </div>
-        <div class="mt-4 d-flex align-items-center">
-          <div class="d-flex">
-            <img src="https://i.pravatar.cc/30?img=1" alt="User" class="rounded-circle me-1" style="width: 30px; height: 30px;">
-            <img src="https://i.pravatar.cc/30?img=2" alt="User" class="rounded-circle me-1" style="width: 30px; height: 30px;">
-            <img src="https://i.pravatar.cc/30?img=3" alt="User" class="rounded-circle me-1" style="width: 30px; height: 30px;">
-          </div>
-          <span class="ms-2">Join 10,000+ happy users</span>
-        </div>
-      </div>
-      <div class="col-lg-5 text-center">
-        <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&q=80&w=600" alt="Tech Product Dashboard" class="img-fluid rounded shadow-lg">
-      </div>
-    </div>
-  </section>
-
-  <!-- Clients Section -->
-  <section class="py-4 bg-body-tertiary">
-    <div class="container">
-      <p class="text-center text-muted mb-3">Trusted by innovative companies worldwide</p>
-      <div class="row align-items-center justify-content-center g-4">
-        <div class="col-6 col-md-2 text-center">
-          <div class="logo-container">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google" class="company-logo img-fluid">
-          </div>
-        </div>
-        <div class="col-6 col-md-2 text-center">
-          <div class="logo-container">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft" class="company-logo img-fluid">
-          </div>
-        </div>
-        <div class="col-6 col-md-2 text-center">
-          <div class="logo-container">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" class="company-logo img-fluid">
-          </div>
-        </div>
-        <div class="col-6 col-md-2 text-center">
-          <div class="logo-container">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" alt="Spotify" class="company-logo img-fluid">
-          </div>
-        </div>
-        <div class="col-6 col-md-2 text-center">
-          <div class="logo-container">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/Airbnb_Logo_B%C3%A9lo.svg" alt="Airbnb" class="company-logo img-fluid">
-          </div>
-        </div>
-        <div class="col-6 col-md-2 text-center">
-          <div class="logo-container">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix" class="company-logo img-fluid">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Features -->
-  <section id="features" class="container py-5">
-    <div class="text-center mb-5">
-      <h2 class="fw-bold">Powerful Features</h2>
-      <p class="lead text-muted">Everything you need to boost productivity and streamline workflow</p>
-    </div>
-    <div class="row g-4">
-      <div class="col-md-4">
-        <div class="card h-100 p-4 text-center feature-card">
-          <i class="bi bi-speedometer2 feature-icon"></i>
-          <h5>Lightning Fast</h5>
-          <p>Experience blazing-fast performance with our optimized architecture. Tasks load instantly, even with large datasets.</p>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card h-100 p-4 text-center feature-card">
-          <i class="bi bi-shield-lock feature-icon"></i>
-          <h5>Bank-Grade Security</h5>
-          <p>Your data is encrypted end-to-end with military-grade encryption. Regular security audits ensure your information stays safe.</p>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card h-100 p-4 text-center feature-card">
-          <i class="bi bi-device-ssd feature-icon"></i>
-          <h5>Cross-Platform</h5>
-          <p>Access your workspace from any device - desktop, tablet, or mobile. Native apps for all major platforms.</p>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card h-100 p-4 text-center feature-card">
-          <i class="bi bi-graph-up feature-icon"></i>
-          <h5>Advanced Analytics</h5>
-          <p>Gain insights into your productivity patterns with detailed analytics and customizable reports.</p>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card h-100 p-4 text-center feature-card">
-          <i class="bi bi-arrow-repeat feature-icon"></i>
-          <h5>Automation</h5>
-          <p>Automate repetitive tasks with our powerful workflow engine. Save hours each week with custom automations.</p>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card h-100 p-4 text-center feature-card">
-          <i class="bi bi-people feature-icon"></i>
-          <h5>Team Collaboration</h5>
-          <p>Work seamlessly with your team. Real-time updates, comments, and task assignments keep everyone in sync.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonials -->
-  <section id="testimonials" class="py-5 bg-body-tertiary">
-    <div class="container">
-      <div class="text-center mb-5">
-        <h2 class="fw-bold">What Our Users Say</h2>
-        <p class="lead text-muted">Don't just take our word for it - hear from our community</p>
-      </div>
-      <div class="row g-4">
-        <div class="col-md-4">
-          <div class="card p-4 h-100">
-            <div class="d-flex align-items-center mb-3">
-              <img src="https://i.pravatar.cc/100?img=5" alt="Sarah" class="testimonial-avatar">
-              <div>
-                <h6 class="mb-0">Sarah Johnson</h6>
-                <small class="text-muted">Project Manager</small>
-              </div>
-            </div>
-            <div class="d-flex mb-2">
-              <i class="bi bi-star-fill text-warning"></i>
-              <i class="bi bi-star-fill text-warning"></i>
-              <i class="bi bi-star-fill text-warning"></i>
-              <i class="bi bi-star-fill text-warning"></i>
-              <i class="bi bi-star-fill text-warning"></i>
-            </div>
-            <p class="mb-0">"This tool completely changed the way I work. I've doubled my productivity since implementing it across my team."</p>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card p-4 h-100">
-            <div class="d-flex align-items-center mb-3">
-              <img src="https://i.pravatar.cc/100?img=6" alt="John" class="testimonial-avatar">
-              <div>
-                <h6 class="mb-0">John Smith</h6>
-                <small class="text-muted">Software Developer</small>
-              </div>
-            </div>
-            <div class="d-flex mb-2">
-              <i class="bi bi-star-fill text-warning"></i>
-              <i class="bi bi-star-fill text-warning"></i>
-              <i class="bi bi-star-fill text-warning"></i>
-              <i class="bi bi-star-fill text-warning"></i>
-              <i class="bi bi-star-half text-warning"></i>
-            </div>
-            <p class="mb-0">"The best productivity app I've ever used. The automation features save me at least 10 hours every week."</p>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card p-4 h-100">
-            <div class="d-flex align-items-center mb-3">
-              <img src="https://i.pravatar.cc/100?img=8" alt="Emma" class="testimonial-avatar">
-              <div>
-                <h6 class="mb-0">Emma Davis</h6>
-                <small class="text-muted">Marketing Director</small>
-              </div>
-            </div>
-            <div class="d-flex mb-2">
-              <i class="bi bi-star-fill text-warning"></i>
-              <i class="bi bi-star-fill text-warning"></i>
-              <i class="bi bi-star-fill text-warning"></i>
-              <i class="bi bi-star-fill text-warning"></i>
-              <i class="bi bi-star-fill text-warning"></i>
-            </div>
-            <p class="mb-0">"Clean design, incredibly easy to use, and the customer support is exceptional. Highly recommend to any team."</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing -->
-  <section id="pricing" class="container py-5">
-    <div class="text-center mb-5">
-      <h2 class="fw-bold">Simple, Transparent Pricing</h2>
-      <p class="lead text-muted">Choose the plan that works best for you and your team</p>
-    </div>
-    <div class="row g-4 justify-content-center">
-      <div class="col-lg-4 col-md-6">
-        <div class="card text-center h-100 p-4 pricing-card">
-          <h5>Basic</h5>
-          <p class="display-6 fw-bold">$9<span class="fs-6 fw-normal">/mo</span></p>
-          <p class="text-muted">Perfect for individuals and small teams</p>
-          <hr>
-          <ul class="list-unstyled mb-4">
-            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Up to 5 projects</li>
-            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> 5GB storage</li>
-            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Basic analytics</li>
-            <li class="mb-2"><i class="bi bi-x-circle text-muted me-2"></i> <span class="text-muted">Automation features</span></li>
-            <li class="mb-2"><i class="bi bi-x-circle text-muted me-2"></i> <span class="text-muted">Priority support</span></li>
-          </ul>
-          <button class="btn btn-outline-primary mt-auto">Choose Basic</button>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <div class="card text-center h-100 p-4 border-primary border-2 pricing-card popular">
-          <span class="badge bg-primary position-absolute top-0 start-50 translate-middle px-3 py-2">Most Popular</span>
-          <h5>Pro</h5>
-          <p class="display-6 fw-bold">$19<span class="fs-6 fw-normal">/mo</span></p>
-          <p class="text-muted">For growing teams and businesses</p>
-          <hr>
-          <ul class="list-unstyled mb-4">
-            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Unlimited projects</li>
-            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> 50GB storage</li>
-            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Advanced analytics</li>
-            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Automation features</li>
-            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Priority support</li>
-          </ul>
-          <button class="btn btn-primary mt-auto">Choose Pro</button>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <div class="card text-center h-100 p-4 pricing-card">
-          <h5>Enterprise</h5>
-          <p class="display-6 fw-bold">$49<span class="fs-6 fw-normal">/mo</span></p>
-          <p class="text-muted">For large organizations with complex needs</p>
-          <hr>
-          <ul class="list-unstyled mb-4">
-            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Unlimited everything</li>
-            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> 1TB storage</li>
-            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Custom analytics</li>
-            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Advanced automation</li>
-            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> 24/7 dedicated support</li>
-          </ul>
-          <button class="btn btn-outline-primary mt-auto">Contact Sales</button>
-        </div>
-      </div>
-    </div>
-    <div class="text-center mt-5">
-      <p class="text-muted">All plans include a 14-day free trial with no credit card required.</p>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section id="faq" class="py-5 bg-body-tertiary">
-    <div class="container">
-      <div class="text-center mb-5">
-        <h2 class="fw-bold">Frequently Asked Questions</h2>
-        <p class="lead text-muted">Get answers to common questions about TechProduct</p>
-      </div>
-      <div class="accordion" id="faqAccordion">
-        <div class="accordion-item">
-          <h2 class="accordion-header">
-            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-              How does the free trial work?
+    <!-- Navbar: bg adapts automatically with bg-body-tertiary -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-lightning-charge-fill brand-icon text-primary"></i>TechProduct
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
             </button>
-          </h2>
-          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-            <div class="accordion-body">
-              Our 14-day free trial gives you full access to all features of the Pro plan. No credit card is required to start. At the end of the trial period, you can choose to upgrade to a paid plan or your account will automatically switch to our free Basic plan.
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cta">Get Started</a></li>
+                </ul>
+                <div class="d-flex align-items-center ms-lg-3 mt-2 mt-lg-0">
+                    <a href="#login" class="btn btn-outline-secondary me-2">Log In</a>
+                    <button id="themeToggle" class="btn btn-outline-secondary" type="button" aria-label="Toggle theme"
+                        aria-pressed="false">🌙</button>
+                </div>
             </div>
-          </div>
         </div>
-        <div class="accordion-item">
-          <h2 class="accordion-header">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-              Can I change plans anytime?
-            </button>
-          </h2>
-          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-            <div class="accordion-body">
-              Yes, you can upgrade or downgrade your plan at any time. When upgrading, the new rate is applied immediately. When downgrading, the change takes effect at the start of your next billing cycle.
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero text-center text-lg-start py-5">
+        <div class="container d-flex flex-column flex-lg-row align-items-center justify-content-between">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h1 class="display-5 fw-bold">Supercharge Your Productivity <i class="bi bi-lightning-charge"></i></h1>
+                <p class="lead">Manage tasks effortlessly across all your devices with our powerful SaaS solution. Join
+                    thousands of professionals who have optimized their workflow.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="#pricing" class="btn btn-light btn-lg shadow me-2">Get Started</a>
+                    <a href="#demo" class="btn btn-outline-light btn-lg">Watch Demo</a>
+                </div>
+                <div class="mt-4 d-flex align-items-center">
+                    <div class="d-flex">
+                        <img src="https://i.pravatar.cc/30?img=1" alt="User" class="rounded-circle me-1"
+                            style="width: 30px; height: 30px;">
+                        <img src="https://i.pravatar.cc/30?img=2" alt="User" class="rounded-circle me-1"
+                            style="width: 30px; height: 30px;">
+                        <img src="https://i.pravatar.cc/30?img=3" alt="User" class="rounded-circle me-1"
+                            style="width: 30px; height: 30px;">
+                    </div>
+                    <span class="ms-2">Join 10,000+ happy users</span>
+                </div>
             </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <h2 class="accordion-header">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
-              Is my data secure?
-            </button>
-          </h2>
-          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-            <div class="accordion-body">
-              Absolutely. We use industry-standard encryption for all data in transit and at rest. Our servers are hosted with AWS and comply with SOC 2 security standards. We regularly conduct security audits and penetration testing.
+            <div class="col-lg-5 text-center">
+                <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&q=80&w=600"
+                    alt="Tech Product Dashboard" class="img-fluid rounded shadow-lg">
             </div>
-          </div>
         </div>
-        <div class="accordion-item">
-          <h2 class="accordion-header">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
-              Do you offer discounts for nonprofits?
-            </button>
-          </h2>
-          <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-            <div class="accordion-body">
-              Yes, we offer a 50% discount on all plans for registered nonprofit organizations. Please contact our support team with proof of your nonprofit status to apply this discount to your account.
+    </section>
+
+    <!-- Clients Section -->
+    <section class="py-4 bg-body-tertiary">
+        <div class="container">
+            <p class="text-center text-muted mb-3">Trusted by innovative companies worldwide</p>
+            <div class="row align-items-center justify-content-center g-4">
+                <div class="col-6 col-md-2 text-center">
+                    <div class="logo-container">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google"
+                            class="company-logo img-fluid">
+                    </div>
+                </div>
+                <div class="col-6 col-md-2 text-center">
+                    <div class="logo-container">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg"
+                            alt="Microsoft" class="company-logo img-fluid">
+                    </div>
+                </div>
+                <div class="col-6 col-md-2 text-center">
+                    <div class="logo-container">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon"
+                            class="company-logo img-fluid">
+                    </div>
+                </div>
+                <div class="col-6 col-md-2 text-center">
+                    <div class="logo-container">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg"
+                            alt="Spotify" class="company-logo img-fluid">
+                    </div>
+                </div>
+                <div class="col-6 col-md-2 text-center">
+                    <div class="logo-container">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/Airbnb_Logo_B%C3%A9lo.svg"
+                            alt="Airbnb" class="company-logo img-fluid">
+                    </div>
+                </div>
+                <div class="col-6 col-md-2 text-center">
+                    <div class="logo-container">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg"
+                            alt="Netflix" class="company-logo img-fluid">
+                    </div>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CTA -->
-  <section id="cta" class="text-center py-5 bg-primary text-white">
-    <div class="container">
-      <h2 class="fw-bold mb-3">Ready to Boost Your Productivity?</h2>
-      <p class="lead mb-4">Join thousands of teams already using TechProduct to get more done.</p>
-      <a href="#" class="btn btn-light btn-lg shadow cta-pulse">Sign Up Now - Free for 14 Days</a>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="py-5 bg-body-tertiary">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-4 mb-4 mb-lg-0">
-          <h5 class="fw-bold mb-3"><i class="bi bi-lightning-charge-fill text-primary me-2"></i>TechProduct</h5>
-          <p class="text-muted">The all-in-one productivity platform for teams and individuals.</p>
-          <div class="d-flex gap-3">
-            <a href="#" class="text-decoration-none"><i class="bi bi-twitter"></i></a>
-            <a href="#" class="text-decoration-none"><i class="bi bi-facebook"></i></a>
-            <a href="#" class="text-decoration-none"><i class="bi bi-linkedin"></i></a>
-            <a href="#" class="text-decoration-none"><i class="bi bi-instagram"></i></a>
-          </div>
+    <!-- Features -->
+    <section id="features" class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Powerful Features</h2>
+            <p class="lead text-muted">Everything you need to boost productivity and streamline workflow</p>
         </div>
-        <div class="col-sm-4 col-lg-2 mb-4 mb-sm-0">
-          <h6 class="fw-bold">Product</h6>
-          <ul class="list-unstyled">
-            <li><a href="#" class="text-decoration-none text-muted">Features</a></li>
-            <li><a href="#" class="text-decoration-none text-muted">Pricing</a></li>
-            <li><a href="#" class="text-decoration-none text-muted">Use Cases</a></li>
-            <li><a href="#" class="text-decoration-none text-muted">Integrations</a></li>
-          </ul>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 p-4 text-center feature-card">
+                    <i class="bi bi-speedometer2 feature-icon"></i>
+                    <h5>Lightning Fast</h5>
+                    <p>Experience blazing-fast performance with our optimized architecture. Tasks load instantly, even
+                        with large datasets.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 text-center feature-card">
+                    <i class="bi bi-shield-lock feature-icon"></i>
+                    <h5>Bank-Grade Security</h5>
+                    <p>Your data is encrypted end-to-end with military-grade encryption. Regular security audits ensure
+                        your information stays safe.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 text-center feature-card">
+                    <i class="bi bi-device-ssd feature-icon"></i>
+                    <h5>Cross-Platform</h5>
+                    <p>Access your workspace from any device - desktop, tablet, or mobile. Native apps for all major
+                        platforms.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 text-center feature-card">
+                    <i class="bi bi-graph-up feature-icon"></i>
+                    <h5>Advanced Analytics</h5>
+                    <p>Gain insights into your productivity patterns with detailed analytics and customizable reports.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 text-center feature-card">
+                    <i class="bi bi-arrow-repeat feature-icon"></i>
+                    <h5>Automation</h5>
+                    <p>Automate repetitive tasks with our powerful workflow engine. Save hours each week with custom
+                        automations.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 text-center feature-card">
+                    <i class="bi bi-people feature-icon"></i>
+                    <h5>Team Collaboration</h5>
+                    <p>Work seamlessly with your team. Real-time updates, comments, and task assignments keep everyone
+                        in sync.</p>
+                </div>
+            </div>
         </div>
-        <div class="col-sm-4 col-lg-2 mb-4 mb-sm-0">
-          <h6 class="fw-bold">Resources</h6>
-          <ul class="list-unstyled">
-            <li><a href="#" class="text-decoration-none text-muted">Blog</a></li>
-            <li><a href="#" class="text-decoration-none text-muted">Documentation</a></li>
-            <li><a href="#" class="text-decoration-none text-muted">Support</a></li>
-            <li><a href="#" class="text-decoration-none text-muted">API</a></li>
-          </ul>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-5 bg-body-tertiary">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">What Our Users Say</h2>
+                <p class="lead text-muted">Don't just take our word for it - hear from our community</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card p-4 h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://i.pravatar.cc/100?img=5" alt="Sarah" class="testimonial-avatar">
+                            <div>
+                                <h6 class="mb-0">Sarah Johnson</h6>
+                                <small class="text-muted">Project Manager</small>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-2">
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                        </div>
+                        <p class="mb-0">"This tool completely changed the way I work. I've doubled my productivity since
+                            implementing it across my team."</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4 h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://i.pravatar.cc/100?img=6" alt="John" class="testimonial-avatar">
+                            <div>
+                                <h6 class="mb-0">John Smith</h6>
+                                <small class="text-muted">Software Developer</small>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-2">
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-half text-warning"></i>
+                        </div>
+                        <p class="mb-0">"The best productivity app I've ever used. The automation features save me at
+                            least 10 hours every week."</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4 h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://i.pravatar.cc/100?img=8" alt="Emma" class="testimonial-avatar">
+                            <div>
+                                <h6 class="mb-0">Emma Davis</h6>
+                                <small class="text-muted">Marketing Director</small>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-2">
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                        </div>
+                        <p class="mb-0">"Clean design, incredibly easy to use, and the customer support is exceptional.
+                            Highly recommend to any team."</p>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="col-sm-4 col-lg-2">
-          <h6 class="fw-bold">Company</h6>
-          <ul class="list-unstyled">
-            <li><a href="#" class="text-decoration-none text-muted">About</a></li>
-            <li><a href="#" class="text-decoration-none text-muted">Careers</a></li>
-            <li><a href="#" class="text-decoration-none text-muted">Contact</a></li>
-            <li><a href="#" class="text-decoration-none text-muted">Legal</a></li>
-          </ul>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Simple, Transparent Pricing</h2>
+            <p class="lead text-muted">Choose the plan that works best for you and your team</p>
         </div>
-      </div>
-      <hr class="my-4">
-      <div class="row align-items-center">
-        <div class="col-md-6 text-center text-md-start">
-          <p class="text-muted mb-0">&copy; 2025 TechProduct. All rights reserved.</p>
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 col-md-6">
+                <div class="card text-center h-100 p-4 pricing-card">
+                    <h5>Basic</h5>
+                    <p class="display-6 fw-bold">$9<span class="fs-6 fw-normal">/mo</span></p>
+                    <p class="text-muted">Perfect for individuals and small teams</p>
+                    <hr>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Up to 5 projects</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> 5GB storage</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Basic analytics</li>
+                        <li class="mb-2"><i class="bi bi-x-circle text-muted me-2"></i> <span
+                                class="text-muted">Automation features</span></li>
+                        <li class="mb-2"><i class="bi bi-x-circle text-muted me-2"></i> <span
+                                class="text-muted">Priority support</span></li>
+                    </ul>
+                    <button class="btn btn-outline-primary mt-auto">Choose Basic</button>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card text-center h-100 p-4 border-primary border-2 pricing-card popular">
+                    <span class="badge bg-primary position-absolute top-0 start-50 translate-middle px-3 py-2">Most
+                        Popular</span>
+                    <h5>Pro</h5>
+                    <p class="display-6 fw-bold">$19<span class="fs-6 fw-normal">/mo</span></p>
+                    <p class="text-muted">For growing teams and businesses</p>
+                    <hr>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Unlimited projects
+                        </li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> 50GB storage</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Advanced analytics
+                        </li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Automation features
+                        </li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Priority support</li>
+                    </ul>
+                    <button class="btn btn-primary mt-auto">Choose Pro</button>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card text-center h-100 p-4 pricing-card">
+                    <h5>Enterprise</h5>
+                    <p class="display-6 fw-bold">$49<span class="fs-6 fw-normal">/mo</span></p>
+                    <p class="text-muted">For large organizations with complex needs</p>
+                    <hr>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Unlimited everything
+                        </li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> 1TB storage</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Custom analytics</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Advanced automation
+                        </li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> 24/7 dedicated
+                            support</li>
+                    </ul>
+                    <button class="btn btn-outline-primary mt-auto">Contact Sales</button>
+                </div>
+            </div>
         </div>
-        <div class="col-md-6 text-center text-md-end">
-          <a href="#" class="text-decoration-none text-muted me-3">Privacy Policy</a>
-          <a href="#" class="text-decoration-none text-muted">Terms of Service</a>
+        <div class="text-center mt-5">
+            <p class="text-muted">All plans include a 14-day free trial with no credit card required.</p>
         </div>
-      </div>
-    </div>
-  </footer>
+    </section>
 
-  <!-- Back to top button -->
-  <a href="#" class="back-to-top btn btn-primary shadow">
-    <i class="bi bi-arrow-up"></i>
-  </a>
+    <!-- FAQ Section -->
+    <section id="faq" class="py-5 bg-body-tertiary">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Frequently Asked Questions</h2>
+                <p class="lead text-muted">Get answers to common questions about TechProduct</p>
+            </div>
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            How does the free trial work?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Our 14-day free trial gives you full access to all features of the Pro plan. No credit card
+                            is required to start. At the end of the trial period, you can choose to upgrade to a paid
+                            plan or your account will automatically switch to our free Basic plan.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq2">
+                            Can I change plans anytime?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes, you can upgrade or downgrade your plan at any time. When upgrading, the new rate is
+                            applied immediately. When downgrading, the change takes effect at the start of your next
+                            billing cycle.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq3">
+                            Is my data secure?
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Absolutely. We use industry-standard encryption for all data in transit and at rest. Our
+                            servers are hosted with AWS and comply with SOC 2 security standards. We regularly conduct
+                            security audits and penetration testing.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq4">
+                            Do you offer discounts for nonprofits?
+                        </button>
+                    </h2>
+                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes, we offer a 50% discount on all plans for registered nonprofit organizations. Please
+                            contact our support team with proof of your nonprofit status to apply this discount to your
+                            account.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <script>
-    // Robust Bootstrap 5.3 theme toggle with persistence + OS preference
-    (function () {
-      const storageKey = 'theme';
-      const toggleBtn = document.getElementById('themeToggle');
+    <!-- CTA -->
+    <section id="cta" class="text-center py-5 bg-primary text-white">
+        <div class="container">
+            <h2 class="fw-bold mb-3">Ready to Boost Your Productivity?</h2>
+            <p class="lead mb-4">Join thousands of teams already using TechProduct to get more done.</p>
+            <a href="#" class="btn btn-light btn-lg shadow cta-pulse">Sign Up Now - Free for 14 Days</a>
+        </div>
+    </section>
 
-      const getPreferredTheme = () => {
-        const stored = localStorage.getItem(storageKey);
-        if (stored) return stored;
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      };
+    <!-- Footer -->
+    <footer class="py-5 bg-body-tertiary">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-lightning-charge-fill text-primary me-2"></i>TechProduct
+                    </h5>
+                    <p class="text-muted">The all-in-one productivity platform for teams and individuals.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-decoration-none"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-decoration-none"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="text-decoration-none"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-lg-2 mb-4 mb-sm-0">
+                    <h6 class="fw-bold">Product</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none text-muted">Features</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Pricing</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Use Cases</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Integrations</a></li>
+                    </ul>
+                </div>
+                <div class="col-sm-4 col-lg-2 mb-4 mb-sm-0">
+                    <h6 class="fw-bold">Resources</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none text-muted">Blog</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Documentation</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Support</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">API</a></li>
+                    </ul>
+                </div>
+                <div class="col-sm-4 col-lg-2">
+                    <h6 class="fw-bold">Company</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none text-muted">About</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Careers</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Contact</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Legal</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="text-muted mb-0">&copy; 2025 TechProduct. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-decoration-none text-muted me-3">Privacy Policy</a>
+                    <a href="#" class="text-decoration-none text-muted">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
 
-      const setTheme = (theme) => {
-        document.documentElement.setAttribute('data-bs-theme', theme);
-        toggleBtn.setAttribute('aria-pressed', String(theme === 'dark'));
-        toggleBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
-      };
+    <!-- Back to top button -->
+    <a href="#" class="back-to-top btn btn-primary shadow">
+        <i class="bi bi-arrow-up"></i>
+    </a>
 
-      // Initialize
-      setTheme(getPreferredTheme());
+    <script>
+        // Robust Bootstrap 5.3 theme toggle with persistence + OS preference
+        (function () {
+            const storageKey = 'theme';
+            const toggleBtn = document.getElementById('themeToggle');
 
-      // Toggle on click
-      toggleBtn.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-bs-theme');
-        const next = current === 'dark' ? 'light' : 'dark';
-        localStorage.setItem(storageKey, next);
-        setTheme(next);
-      });
+            const getPreferredTheme = () => {
+                const stored = localStorage.getItem(storageKey);
+                if (stored) return stored;
+                return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            };
 
-      // If user hasn't chosen, follow OS changes live
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-        if (!localStorage.getItem(storageKey)) setTheme(e.matches ? 'dark' : 'light');
-      });
-    })();
+            const setTheme = (theme) => {
+                document.documentElement.setAttribute('data-bs-theme', theme);
+                toggleBtn.setAttribute('aria-pressed', String(theme === 'dark'));
+                toggleBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+            };
 
-    // Back to top button functionality
-    (function() {
-      const backToTopButton = document.querySelector('.back-to-top');
-      
-      window.addEventListener('scroll', () => {
-        if (window.pageYOffset > 300) {
-          backToTopButton.classList.add('show');
-        } else {
-          backToTopButton.classList.remove('show');
-        }
-      });
-      
-      backToTopButton.addEventListener('click', (e) => {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    })();
+            // Initialize
+            setTheme(getPreferredTheme());
 
-    // Add animation to pricing cards on hover
-    document.querySelectorAll('.pricing-card').forEach(card => {
-      card.addEventListener('mouseenter', () => {
-        if (!card.classList.contains('popular')) {
-          card.style.transform = 'scale(1.03)';
-          card.style.zIndex = '1';
-        }
-      });
-      
-      card.addEventListener('mouseleave', () => {
-        if (!card.classList.contains('popular')) {
-          card.style.transform = '';
-          card.style.zIndex = '';
-        }
-      });
-    });
-  </script>
+            // Toggle on click
+            toggleBtn.addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-bs-theme');
+                const next = current === 'dark' ? 'light' : 'dark';
+                localStorage.setItem(storageKey, next);
+                setTheme(next);
+            });
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+            // If user hasn't chosen, follow OS changes live
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+                if (!localStorage.getItem(storageKey)) setTheme(e.matches ? 'dark' : 'light');
+            });
+        })();
+
+        // Back to top button functionality
+        (function () {
+            const backToTopButton = document.querySelector('.back-to-top');
+
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add('show');
+                } else {
+                    backToTopButton.classList.remove('show');
+                }
+            });
+
+            backToTopButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        })();
+
+        // Add animation to pricing cards on hover
+        document.querySelectorAll('.pricing-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                if (!card.classList.contains('popular')) {
+                    card.style.transform = 'scale(1.03)';
+                    card.style.zIndex = '1';
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                if (!card.classList.contains('popular')) {
+                    card.style.transform = '';
+                    card.style.zIndex = '';
+                }
+            });
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>

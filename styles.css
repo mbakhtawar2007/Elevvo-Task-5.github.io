@@ -1,0 +1,157 @@
+/* Smooth transitions when toggling theme */
+body,
+.card,
+.navbar,
+footer,
+section,
+.btn,
+.accordion-button {
+    transition: background-color .25s, color .25s, border-color .25s;
+}
+
+/* Modern hero with theme-aware colors */
+.hero {
+    background: linear-gradient(135deg, var(--bs-primary), #6610f2);
+    color: #fff;
+}
+
+/* Card hover */
+.card {
+    transition: transform .25s, box-shadow .25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .15);
+}
+
+/* Rounded, animated theme button */
+#themeToggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom enhancements */
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--bs-primary);
+}
+
+.testimonial-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.pricing-card {
+    transition: all 0.3s ease;
+}
+
+.pricing-card.popular {
+    transform: scale(1.05);
+    z-index: 1;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: rgba(var(--bs-primary-rgb), 0.1);
+    color: var(--bs-primary);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+}
+
+.brand-icon {
+    margin-right: 10px;
+    font-size: 1.5rem;
+}
+
+/* Company logos */
+.company-logo {
+    max-height: 40px;
+    width: auto;
+    filter: grayscale(100%) opacity(70%);
+    transition: filter 0.3s ease;
+}
+
+.company-logo:hover {
+    filter: grayscale(0%) opacity(100%);
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80px;
+    padding: 15px;
+}
+
+/* Dark mode adjustments */
+[data-bs-theme="dark"] .hero {
+    background: linear-gradient(135deg, #2c3e50, #1a1a2e);
+}
+
+[data-bs-theme="dark"] .card {
+    background-color: #2a3042;
+}
+
+/* Animation for CTA */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.cta-pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Back to top button */
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Enhanced features section */
+.feature-card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
